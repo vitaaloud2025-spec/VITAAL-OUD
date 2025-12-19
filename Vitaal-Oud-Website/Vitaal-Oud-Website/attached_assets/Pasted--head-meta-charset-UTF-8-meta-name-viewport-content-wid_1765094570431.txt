@@ -1,0 +1,76 @@
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- SEO title -->
+  <title>Vitaal Oud | Coaching voor 40+ en oplossingen voor coaches en zorgondernemers</title>
+
+  <!-- Meta description -->
+  <meta
+    name="description"
+    content="Vitaal Oud helpt volwassenen en ouderen fitter, sterker en energieker te worden met leefstijlcoaching. Daarnaast ondersteun ik coaches en zorgondernemers met websites, apps en systemen die tijd besparen."
+  />
+
+  <!-- Robots -->
+  <meta name="robots" content="index,follow" />
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://vitaaloud.life/" />
+
+  <!-- Taal -->
+  <meta http-equiv="content-language" content="nl" />
+
+  <!-- Open Graph (voor LinkedIn / Meta / AI) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vitaal Oud | Coaching en support voor coaches" />
+  <meta property="og:description" content="Coaching voor 40+ en technische ondersteuning voor coaches en zorgondernemers." />
+  <meta property="og:url" content="https://vitaaloud.life/" />
+  <meta property="og:site_name" content="Vitaal Oud" />
+  <!-- Laat hieronder je huidige afbeelding of zet je eigen URL -->
+  <meta property="og:image" content="https://vitaaloud.life/images/hero.jpg" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vitaal Oud | Coaching en support voor coaches" />
+  <meta name="twitter:description" content="Vitaliteit, leefstijlcoaching en systemen voor coaches en zorgondernemers." />
+  <meta name="twitter:image" content="https://vitaaloud.life/images/hero.jpg" />
+
+  <!-- Structured Data voor Google & AI -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Vitaal Oud",
+    "url": "https://vitaaloud.life/",
+    "description": "Leefstijlcoaching voor 40+ en technische ondersteuning voor coaches en zorgondernemers.",
+    "image": "https://vitaaloud.life/images/hero.jpg",
+    "founder": {
+      "@type": "Person",
+      "name": "Joep Bartels"
+    },
+    "serviceArea": {
+      "@type": "Country",
+      "name": "Nederland"
+    },
+    "offers": [
+      {
+        "@type": "Service",
+        "name": "Leefstijlcoaching",
+        "description": "Coaching voor volwassenen en ouderen op gebied van voeding, beweging en vitaliteit."
+      },
+      {
+        "@type": "Service",
+        "name": "Websites en systemen voor coaches",
+        "description": "Ontwikkeling van websites, intake-apps, automatische mails, betalingen en dashboards."
+      }
+    ]
+  }
+  </script>
+
+  <!-- JOUW EIGEN BESTAANDE FAVORICON HIER! NIET VERWIJDEREN -->
+  <!-- Bijvoorbeeld: <link rel="icon" href="/favicon.ico" /> -->
+
+  <!-- JOUW EIGEN CSS EN SOCIAL LINKS LATEN STAAN -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- laat je social script tags ook gewoon staan -->
+</head>

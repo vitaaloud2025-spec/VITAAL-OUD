@@ -1,0 +1,73 @@
+document.addEventListener("DOMContentLoaded", () => {
+  // ===== MOBIEL MENU FIX =====
+  const burger = document.querySelector("[data-menu-toggle]");
+  const menu = document.querySelector("[data-menu]");
+  
+  if (burger && menu) {
+    // voorkom dubbel gelinkte events
+    burger.replaceWith(burger.cloneNode(true));
+  }
+
+  const cleanBurger = document.querySelector("[data-menu-toggle]");
+
+  if (cleanBurger && menu) {
+    cleanBurger.addEventListener("click", (e) => {
+      e.preventDefault(); // voorkomt rare jumps of reloads als het een <a> is
+
+      const isOpen = menu.classList.toggle("is-open");
+      cleanBurger.classList.toggle("is-open");
+
+      cleanBurger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    // als je op een menu-item klikt: menu dicht + naar boven
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menu.classList.remove("is-open");
+        cleanBurger.classList.remove("is-open");
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      });
+    });
+  }
+
+  // ===== VIDEO AUTOPLAY FIX =====
+  const heroVideo = document.querySelector("[data-hero-video]");
+  if (heroVideo) {
+    heroVideo.muted = true;
+    heroVideo.playsInline = true;
+
+    const tryPlay = () => {
+      const p = heroVideo.play();
+      if (p && typeof p.then === "function") {
+        p.catch(() => {
+          // sommige browsers blokkeren autoplay, dan proberen we het nog eens bij interactie
+        });
+      }
+    };
+
+    // direct proberen
+    tryPlay();
+
+    // nog een keer proberen bij eerste interactie (vooral mobiel)
+    ["click", "touchstart", "scroll"].forEach((evt) => {
+      window.addEventListener(
+        evt,
+        () => {
+          tryPlay();
+        },
+        { once: true }
+      );
+    });
+  }
+
+  // ===== ALTIJD BOVENAAN BEGINNEN =====
+  // bij elke pageload gewoon naar boven
+  window.scrollTo(0, 0);
+
+  // ook als de pagina via back/forward geladen wordt
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) {
+      window.scrollTo(0, 0);
+    }
+  });
+});

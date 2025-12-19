@@ -1,0 +1,104 @@
+// performance.js
+document.addEventListener("DOMContentLoaded", () => {
+  // ===== HERO VIDEO AUTOPLAY =====
+  const heroVideo = document.querySelector("[data-hero-video]");
+
+  if (heroVideo) {
+    // zeker weten dat alle voorwaarden voor autoplay goed staan
+    heroVideo.muted = true;
+    heroVideo.autoplay = true;
+    heroVideo.loop = true;
+    heroVideo.playsInline = true;
+
+    const tryPlay = () => {
+      const p = heroVideo.play();
+      if (p && typeof p.then === "function") {
+        p.catch((err) => {
+          console.log("Autoplay geblokkeerd, probeer later opnieuw:", err);
+        });
+      }
+    };
+
+    // direct proberen bij laden
+    tryPlay();
+
+    // nog een keer proberen bij eerste interactie (vooral mobiel/iPad)
+    ["click", "touchstart", "scroll"].forEach((evt) => {
+      window.addEventListener(
+        evt,
+        () => {
+          tryPlay();
+        },
+        { once: true }
+      );
+    });
+  }
+
+  // ===== E-BOOK IFRAME LAZY LOAD =====
+  const ebookFrame = document.querySelector("[data-ebook-frame]");
+
+  if (ebookFrame && ebookFrame.dataset.src) {
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const src = ebookFrame.dataset.src;
+            if (src) {
+              ebookFrame.src = src;
+              ebookFrame.removeAttribute("data-src");
+            }
+            observer.unobserve(ebookFrame);
+          });
+        },
+        { rootMargin: "200px" } // alvast laden net voordat hij in beeld komt
+      );
+
+      obs.observe(ebookFrame);
+    } else {
+      // oude browser: gewoon direct laden
+      ebookFrame.src = ebookFrame.dataset.src;
+      ebookFrame.removeAttribute("data-src");
+    }
+  }
+
+  // ===== AFBEELDINGEN LAZY LOAD =====
+  const lazyImages = document.querySelectorAll("img[data-lazy][data-src]");
+
+  if ("IntersectionObserver" in window) {
+    const imgObs = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const img = entry.target;
+          const src = img.dataset.src;
+          if (src) {
+            img.src = src;
+            img.removeAttribute("data-src");
+            img.removeAttribute("data-lazy");
+          }
+          observer.unobserve(img);
+        });
+      },
+      { rootMargin: "200px" }
+    );
+
+    lazyImages.forEach((img) => imgObs.observe(img));
+  } else {
+    // fallback: alles direct laden
+    lazyImages.forEach((img) => {
+      const src = img.dataset.src;
+      if (src) {
+        img.src = src;
+        img.removeAttribute("data-src");
+        img.removeAttribute("data-lazy");
+      }
+    });
+  }
+
+  // ===== ALTIJD BOVENAAN BEGINNEN =====
+  if ("scrollRestoration" in window.history) {
+    window.history.scrollRestoration = "manual";
+  }
+  window.scrollTo(0, 0);
+});

@@ -1,0 +1,88 @@
+document.addEventListener("DOMContentLoaded", function () {
+  // ===== NAV / HAMBURGER =====
+  const burger = document.querySelector("[data-nav-toggle]");
+  const menu = document.querySelector("[data-nav-menu]");
+  const header = document.querySelector("header");
+
+  if (burger && menu) {
+    burger.addEventListener("click", function (e) {
+      e.preventDefault();
+      document.body.classList.toggle("nav-open");
+      burger.classList.toggle("nav-open");
+      menu.classList.toggle("nav-open");
+    });
+
+    // links naar secties (over mij, coaching, etc.)
+    const sectionLinks = menu.querySelectorAll('a[href^="#"]');
+    sectionLinks.forEach((link) => {
+      link.addEventListener("click", function (e) {
+        const targetId = this.getAttribute("href");
+        const target = document.querySelector(targetId);
+
+        if (target) {
+          e.preventDefault();
+
+          // menu dicht
+          document.body.classList.remove("nav-open");
+          burger.classList.remove("nav-open");
+          menu.classList.remove("nav-open");
+
+          // scroll met rekening houden met vaste header
+          const headerHeight = header ? header.offsetHeight : 0;
+          const rect = target.getBoundingClientRect();
+          const offsetTop = rect.top + window.scrollY - headerHeight;
+
+          window.scrollTo({
+            top: offsetTop,
+            behavior: "smooth",
+          });
+        }
+      });
+    });
+  }
+
+  // ===== HERO VIDEO AUTOPLAY =====
+  const heroVideo = document.querySelector("[data-hero-video]");
+
+  if (heroVideo) {
+    // zorg dat alle autoplay voorwaarden goed staan
+    heroVideo.muted = true;
+    heroVideo.autoplay = true;
+    heroVideo.loop = true;
+    heroVideo.playsInline = true;
+
+    heroVideo.setAttribute("muted", "");
+    heroVideo.setAttribute("autoplay", "");
+    heroVideo.setAttribute("loop", "");
+    heroVideo.setAttribute("playsinline", "");
+
+    const tryPlay = () => {
+      const playPromise = heroVideo.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.catch(() => {
+          // sommige browsers blokkeren autoplay, dan proberen we het nogmaals na interactie
+        });
+      }
+    };
+
+    // direct bij load proberen
+    tryPlay();
+
+    // fallback: nog een keer proberen na eerste interactie (vooral mobiel)
+    ["click", "touchstart", "scroll"].forEach((evt) => {
+      window.addEventListener(
+        evt,
+        () => {
+          tryPlay();
+        },
+        { once: true }
+      );
+    });
+  }
+
+  // ===== ALTIJD BOVENAAN BEGINNEN =====
+  if ("scrollRestoration" in window.history) {
+    window.history.scrollRestoration = "manual";
+  }
+  window.scrollTo(0, 0);
+});
